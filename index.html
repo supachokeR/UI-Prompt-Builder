@@ -1,417 +1,883 @@
-<html lang="th" data-theme="dark" class="dark"><head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>สร้าง Prompt — UI Prompt Builder</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>tailwind.config={darkMode:'class',theme:{extend:{fontFamily:{prompt:['Prompt','sans-serif'],mono:['JetBrains Mono','monospace']}}}}</script>
-<link rel="stylesheet" href="assets/style.css">
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.top-0{top:0px}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-1{margin-left:0.25rem}.mr-2{margin-right:0.5rem}.mt-2{margin-top:0.5rem}.mt-5{margin-top:1.25rem}.mt-10{margin-top:2.5rem}.mt-0\.5{margin-top:0.125rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-10{height:2.5rem}.max-h-\[85vh\]{max-height:85vh}.w-full{width:100%}.w-10{width:2.5rem}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-\[80px\]{max-width:80px}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:0.125rem}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-2\.5{gap:0.625rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pl-2{padding-left:0.5rem}.pt-2{padding-top:0.5rem}.pb-4{padding-bottom:1rem}.text-center{text-align:center}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-semibold{font-weight:600}.font-medium{font-weight:500}.opacity-30{opacity:0.3}.opacity-40{opacity:0.4}@media (min-width: 640px){.sm\:mb-6{margin-bottom:1.5rem}.sm\:flex{display:flex}.sm\:hidden{display:none}.sm\:h-12{height:3rem}.sm\:w-12{width:3rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:rounded-2xl{border-radius:1rem}.sm\:p-6{padding:1.5rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:p-8{padding:2rem}}</style><style id="claude-agent-animation-styles">
-      @keyframes claude-pulse {
-        0%, 100% { opacity: 0.6; }
-        50% { opacity: 1; }
-      }
-      #claude-agent-glow-border-inner {
-        animation: claude-pulse 2s ease-in-out infinite;
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #claude-agent-glow-border-inner {
-          animation: none;
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Prompt Builder v2.1</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            thai: ['IBM Plex Sans Thai', 'sans-serif']
+          },
+          boxShadow: {
+            glow: '0 0 35px rgba(99,102,241,.22)'
+          }
         }
       }
-    </style></head>
-<body>
+    }
+  </script>
 
-<!-- ═══ Navigation ═══ -->
-<nav class="sticky top-0 z-50 nav-glass">
-  <div class="max-w-6xl mx-auto px-3 sm:px-4 h-14 flex items-center justify-between">
-    <div class="flex items-center gap-1">
-      <a href="builder.php" class="text-base sm:text-lg font-black grad-text mr-2 shrink-0">🎨 PB</a>
-      <div class="hidden sm:flex items-center gap-0.5">
-        <a href="builder.php" class="nav-link active">🎯 สร้าง</a>
-        <a href="history.php" class="nav-link ">📚 ประวัติ</a>
-        <a href="public.php" class="nav-link ">🌍 Public</a>
-              </div>
-    </div>
-    <div class="flex items-center gap-1.5">
-      <button onclick="toggleTheme()" class="icon-btn" id="themeBtn" title="Dark/Light">🌙</button>
-      <button onclick="toggleFullscreen()" class="icon-btn hidden sm:flex" title="Fullscreen">🖥️</button>
-      <div class="hidden sm:flex items-center gap-2 pl-2 ml-1" style="border-left:1px solid var(--border);">
-        <div class="avatar-sm" style="background:#38bdf8">c</div>
-        <span class="text-xs font-semibold max-w-[80px] truncate">choke</span>
-        <a href="api.php?action=logout" class="text-[11px] px-2 py-1 rounded-lg" style="color:#f87171;background:rgba(239,68,68,0.08);">ออก</a>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'IBM Plex Sans Thai', sans-serif; }
+    .glass {
+      background: rgba(15,23,42,.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .light .glass {
+      background: rgba(255,255,255,.72);
+      border-color: rgba(15,23,42,.10);
+    }
+    .option-card {
+      transition: all .2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .option-card:hover { transform: translateY(-2px); }
+    .option-card.selected {
+      border-color: rgba(56,189,248,.85)!important;
+      box-shadow: 0 0 0 1px rgba(56,189,248,.30), 0 0 28px rgba(99,102,241,.22);
+      background: linear-gradient(135deg, rgba(14,165,233,.14), rgba(99,102,241,.14));
+    }
+    .step-pill.active {
+      background: linear-gradient(135deg,#0ea5e9,#6366f1);
+      color:white;
+      border-color: transparent;
+      box-shadow: 0 0 20px rgba(99,102,241,.25);
+    }
+    .step-pill.done {
+      border-color: rgba(34,197,94,.35);
+      color: #86efac;
+      background: rgba(34,197,94,.08);
+    }
+    .animate-enter {
+      animation: enter .28s ease both;
+    }
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glow {
+      filter: blur(90px);
+      opacity: .16;
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .scrollbar-thin::-webkit-scrollbar { width: 8px; height:8px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(100,116,139,.5); border-radius:999px; }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#0b1020] text-slate-100 transition-colors duration-300">
+  <div class="glow w-[420px] h-[420px] bg-sky-500 top-[-160px] left-[-120px]"></div>
+  <div class="glow w-[520px] h-[520px] bg-indigo-500 top-[25%] right-[-230px]"></div>
+  <div class="glow w-[380px] h-[380px] bg-fuchsia-500 bottom-[-150px] left-[28%]"></div>
+
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0b1020]/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="showView('builder')" class="font-bold text-lg sm:text-xl flex items-center gap-2">
+          <span class="grid place-items-center w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-500 shadow-glow">🎨</span>
+          <span class="hidden sm:inline">PB</span>
+        </button>
+        <nav class="flex items-center gap-1 text-sm">
+          <button data-view-btn="builder" onclick="showView('builder')" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">🎯 สร้าง</button>
+          <button data-view-btn="history" onclick="showView('history')" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">📚 ประวัติ</button>
+          <button data-view-btn="public" onclick="showView('public')" class="px-3 py-2 rounded-xl hover:bg-white/10 transition">🌍 Public</button>
+        </nav>
       </div>
-      <button onclick="toggleMobile()" class="icon-btn sm:hidden" id="hamburgerBtn">☰</button>
-    </div>
-  </div>
-  <!-- Mobile Dropdown -->
-  <div class="mobile-menu hidden sm:hidden" id="mobileMenu">
-    <div class="px-4 py-3 space-y-1">
-      <a href="builder.php" class="mobile-link active">🎯 สร้าง Prompt</a>
-      <a href="history.php" class="mobile-link ">📚 ประวัติของฉัน</a>
-      <a href="public.php" class="mobile-link ">🌍 Public Gallery</a>
-            <div class="flex items-center justify-between pt-2 mt-2" style="border-top:1px solid var(--border);">
-        <div class="flex items-center gap-2">
-          <div class="avatar-sm" style="background:#38bdf8">c</div>
-          <span class="text-sm font-semibold">choke</span>
+
+      <div class="flex items-center gap-2">
+        <button id="themeBtn" onclick="toggleTheme()" class="w-10 h-10 rounded-xl glass hover:bg-white/10 transition" title="Dark / Light">🌙</button>
+        <button onclick="toggleFullscreen()" class="w-10 h-10 rounded-xl glass hover:bg-white/10 transition" title="Fullscreen">🖥️</button>
+        <div class="hidden md:flex items-center gap-2 ml-1 px-3 py-2 glass rounded-xl">
+          <span class="text-xs text-slate-400">ผู้ใช้</span>
+          <span id="navUser" class="text-sm font-semibold">Demo User</span>
+          <button onclick="editDisplayName()" class="text-xs text-sky-300 hover:text-sky-200">แก้ไข</button>
         </div>
-        <a href="api.php?action=logout" class="text-xs px-3 py-1.5 rounded-lg font-semibold" style="color:#f87171;background:rgba(239,68,68,0.08);">ออกจากระบบ</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="h-1 bg-white/5 sticky top-[65px] z-30">
+    <div id="progressBar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 transition-all duration-300" style="width:7.14%"></div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- BUILDER VIEW -->
+    <section id="builderView">
+      <div class="mb-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+          <div>
+            <div class="text-sm font-medium text-sky-300 mb-1">UI Prompt Builder v2.1</div>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">สร้าง Prompt สำหรับออกแบบ Web App</h1>
+            <p class="mt-2 text-slate-400 max-w-2xl">ตอบคำถามทีละขั้น แล้วระบบจะประกอบ Prompt ที่พร้อมนำไปใช้กับ AI Coding Assistant</p>
+          </div>
+          <div class="glass rounded-2xl p-3 flex items-center gap-3">
+            <div>
+              <div class="text-xs text-slate-400">ความคืบหน้า</div>
+              <div id="progressText" class="font-bold text-lg">1 / 14</div>
+            </div>
+            <div class="w-16 h-16 rounded-2xl grid place-items-center bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-white/10">
+              <span id="percentText" class="font-bold">7%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="stepNav" class="flex gap-2 overflow-x-auto scrollbar-thin pb-3 mb-4"></div>
+
+      <section class="glass rounded-3xl p-5 sm:p-7 shadow-2xl animate-enter">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+          <div>
+            <div id="stepCounter" class="text-sm text-sky-300 font-medium"></div>
+            <h2 id="stepTitle" class="text-2xl sm:text-3xl font-bold mt-1"></h2>
+            <p id="stepSubtitle" class="text-slate-400 mt-2"></p>
+          </div>
+          <div id="stepIcon" class="w-14 h-14 rounded-2xl grid place-items-center text-2xl bg-white/5 border border-white/10"></div>
+        </div>
+
+        <div id="stepContent" class="animate-enter"></div>
+
+        <div class="mt-7 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+          <button id="prevBtn" onclick="prevStep()" class="px-5 py-3 rounded-xl glass hover:bg-white/10 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            ← ย้อนกลับ
+          </button>
+          <div class="flex items-center gap-2">
+            <button onclick="clearCurrentStep()" class="hidden sm:inline-flex px-4 py-3 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-white/5 transition">ล้างขั้นนี้</button>
+            <button id="nextBtn" onclick="nextStep()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:shadow-glow font-semibold transition">
+              ถัดไป →
+            </button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="historyView" class="hidden animate-enter">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+        <div>
+          <div class="text-sky-300 text-sm font-medium">Prompt Library</div>
+          <h2 class="text-3xl font-bold mt-1">📚 ประวัติของฉัน</h2>
+          <p class="text-slate-400 mt-2">Prompt ที่บันทึกไว้ในเครื่องนี้</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="exportHistory()" class="glass px-4 py-2.5 rounded-xl hover:bg-white/10">⬇️ Export JSON</button>
+          <button onclick="showView('builder')" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500">+ สร้างใหม่</button>
+        </div>
+      </div>
+      <div id="historyList" class="grid lg:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- PUBLIC VIEW -->
+    <section id="publicView" class="hidden animate-enter">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+        <div>
+          <div class="text-sky-300 text-sm font-medium">Community Prompt Gallery</div>
+          <h2 class="text-3xl font-bold mt-1">🌍 Public Gallery</h2>
+          <p class="text-slate-400 mt-2">Prompt ที่ถูกเปิดเป็นสาธารณะบนเครื่องนี้</p>
+        </div>
+        <div class="relative w-full md:w-80">
+          <input id="publicSearch" oninput="renderPublic()" placeholder="ค้นหา prompt..." class="w-full glass rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-sky-500/50" />
+        </div>
+      </div>
+      <div id="publicList" class="grid lg:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-sm text-slate-500">
+    Built with ❤️ by BUGpairoj • UI Prompt Builder v2.1
+  </footer>
+
+  <!-- RESULT MODAL -->
+  <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass w-full max-w-5xl rounded-3xl overflow-hidden shadow-2xl">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-sm text-sky-300">Generated Output</div>
+          <h3 class="text-2xl font-bold">✨ Prompt ที่สร้างแล้ว</h3>
+        </div>
+        <button onclick="closeResult()" class="w-10 h-10 rounded-xl hover:bg-white/10">✕</button>
+      </div>
+      <div class="p-5">
+        <textarea id="generatedPrompt" class="w-full min-h-[55vh] glass rounded-2xl p-4 text-sm leading-7 outline-none scrollbar-thin"></textarea>
+        <div class="mt-4 flex flex-wrap items-center justify-end gap-2">
+          <button onclick="copyGenerated()" class="glass px-4 py-3 rounded-xl hover:bg-white/10">📋 คัดลอก</button>
+          <button onclick="savePrompt(false)" class="px-4 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 font-semibold">💾 บันทึก</button>
+          <button onclick="savePrompt(true)" class="px-4 py-3 rounded-xl bg-gradient-to-r from-fuchsia-500 to-pink-500 font-semibold">🌍 บันทึกแบบ Public</button>
+        </div>
       </div>
     </div>
   </div>
-</nav>
 
-<div id="particles-bg"><div class="particle" style="width: 2.97103px; height: 2.97103px; background: rgb(173, 178, 246); left: 34.4695%; top: 65.226%; animation-duration: 22.9468s; animation-delay: -7.01894s;"></div><div class="particle" style="width: 2.39185px; height: 2.39185px; background: rgb(189, 202, 248); left: 32.7565%; top: 64.9341%; animation-duration: 16.9865s; animation-delay: -4.31633s;"></div><div class="particle" style="width: 3.90594px; height: 3.90594px; background: rgb(84, 136, 236); left: 78.5675%; top: 89.6788%; animation-duration: 13.9747s; animation-delay: -5.88381s;"></div><div class="particle" style="width: 3.50543px; height: 3.50543px; background: rgb(170, 139, 242); left: 78.0911%; top: 42.2973%; animation-duration: 12.422s; animation-delay: -3.50436s;"></div><div class="particle" style="width: 3.85589px; height: 3.85589px; background: rgb(160, 141, 242); left: 38.1613%; top: 75.8815%; animation-duration: 10.8573s; animation-delay: -3.62184s;"></div><div class="particle" style="width: 2.39514px; height: 2.39514px; background: rgb(156, 148, 243); left: 19.4018%; top: 51.8006%; animation-duration: 15.4196s; animation-delay: -8.42602s;"></div><div class="particle" style="width: 4.69114px; height: 4.69114px; background: rgb(106, 190, 238); left: 72.8663%; top: 0.155476%; animation-duration: 17.9017s; animation-delay: -1.80427s;"></div><div class="particle" style="width: 4.15973px; height: 4.15973px; background: rgb(140, 109, 239); left: 77.211%; top: 75.9603%; animation-duration: 13.7544s; animation-delay: -4.12566s;"></div><div class="particle" style="width: 4.52629px; height: 4.52629px; background: rgb(147, 141, 242); left: 45.3271%; top: 73.9844%; animation-duration: 16.6957s; animation-delay: -8.08222s;"></div><div class="particle" style="width: 4.4754px; height: 4.4754px; background: rgb(167, 163, 245); left: 46.1305%; top: 68.4789%; animation-duration: 15.9382s; animation-delay: -0.0823893s;"></div><div class="particle" style="width: 3.06112px; height: 3.06112px; background: rgb(181, 193, 247); left: 8.52151%; top: 22.3976%; animation-duration: 15.3002s; animation-delay: -1.30566s;"></div><div class="particle" style="width: 4.46308px; height: 4.46308px; background: rgb(204, 202, 249); left: 11.3539%; top: 54.0649%; animation-duration: 18.5593s; animation-delay: -5.44606s;"></div><div class="particle" style="width: 3.12796px; height: 3.12796px; background: rgb(136, 109, 239); left: 17.433%; top: 89.2212%; animation-duration: 16.9699s; animation-delay: -3.50111s;"></div><div class="particle" style="width: 2.80521px; height: 2.80521px; background: rgb(123, 88, 236); left: 86.15%; top: 63.7621%; animation-duration: 11.3771s; animation-delay: -7.51432s;"></div><div class="particle" style="width: 2.34844px; height: 2.34844px; background: rgb(209, 202, 249); left: 74.754%; top: 87.0418%; animation-duration: 23.7305s; animation-delay: -3.46759s;"></div><div class="particle" style="width: 2.52562px; height: 2.52562px; background: rgb(209, 194, 248); left: 30.5742%; top: 29.216%; animation-duration: 13.7366s; animation-delay: -8.59336s;"></div><div class="particle" style="width: 4.26135px; height: 4.26135px; background: rgb(195, 175, 246); left: 84.8461%; top: 41.4292%; animation-duration: 22.9424s; animation-delay: -2.00862s;"></div><div class="particle" style="width: 2.00241px; height: 2.00241px; background: rgb(170, 191, 246); left: 32.9479%; top: 79.6309%; animation-duration: 21.1839s; animation-delay: -8.14075s;"></div><div class="particle" style="width: 4.63409px; height: 4.63409px; background: rgb(122, 74, 235); left: 99.1643%; top: 29.5899%; animation-duration: 10.9014s; animation-delay: -7.85596s;"></div><div class="particle" style="width: 3.58559px; height: 3.58559px; background: rgb(163, 155, 244); left: 31.343%; top: 95.0802%; animation-duration: 13.436s; animation-delay: -4.65646s;"></div></div>
-<div class="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6 relative z-10">
-
-<!-- Progress -->
-<div class="progress-track mb-5"><div class="progress-fill" id="progressBar" style="width: 7.14286%;"></div></div>
-
-<!-- Step Indicators -->
-<div class="flex justify-center gap-1 mb-5 flex-wrap" id="stepDots"><div class="step-dot active" onclick="goTo(0)" title="ประเภทโปรเจค">🎯</div><div class="step-dot future" onclick="goTo(1)" title="ชื่อโปรเจค">📝</div><div class="step-dot future" onclick="goTo(2)" title="กลุ่มผู้ใช้">👥</div><div class="step-dot future" onclick="goTo(3)" title="UI Style">🎨</div><div class="step-dot future" onclick="goTo(4)" title="โทนสี">🎭</div><div class="step-dot future" onclick="goTo(5)" title="ระบบสิทธิ์">🔐</div><div class="step-dot future" onclick="goTo(6)" title="ฟีเจอร์">🧩</div><div class="step-dot future" onclick="goTo(7)" title="Workflow">🔄</div><div class="step-dot future" onclick="goTo(8)" title="แจ้งเตือน">🔔</div><div class="step-dot future" onclick="goTo(9)" title="Tech Stack">🛠️</div><div class="step-dot future" onclick="goTo(10)" title="UI Components">✨</div><div class="step-dot future" onclick="goTo(11)" title="Responsive">📱</div><div class="step-dot future" onclick="goTo(12)" title="Deliverables">📦</div><div class="step-dot future" onclick="goTo(13)" title="รายละเอียดเพิ่ม">💡</div><div class="step-dot future">🎉</div></div>
-
-<!-- Wizard Card -->
-<div class="glass p-4 sm:p-6 md:p-8 fade-up" id="wizardCard">
-    <div class="flex items-center gap-3 mb-5 sm:mb-6">
-      <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-xl sm:text-2xl shrink-0" style="background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(129,140,248,0.12));border:1px solid rgba(56,189,248,0.25);">🎯</div>
-      <div class="min-w-0">
-        <div class="text-[10px] sm:text-xs opacity-40 font-medium">ขั้นตอนที่ 1 / 14 — ประเภทโปรเจค</div>
-        <div class="text-base sm:text-xl font-bold q-title">คุณต้องการสร้างอะไร?</div>
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between">
+        <h3 id="detailTitle" class="text-xl font-bold"></h3>
+        <button onclick="closeDetail()" class="w-10 h-10 rounded-xl hover:bg-white/10">✕</button>
       </div>
-    </div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"><div class="opt-card  flex items-center gap-3" onclick="pick('project_type','website')">
-        <span class="text-2xl">🌐</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">Website</div>
-        <div class="text-[11px] opacity-40 mt-0.5">เว็บไซต์ทั่วไป, Portfolio, Blog</div></div></div><div class="opt-card  flex items-center gap-3" onclick="pick('project_type','webapp')">
-        <span class="text-2xl">⚙️</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">Web Application</div>
-        <div class="text-[11px] opacity-40 mt-0.5">ระบบจัดการ, CRUD, Business App</div></div></div><div class="opt-card  flex items-center gap-3" onclick="pick('project_type','landing')">
-        <span class="text-2xl">🚀</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">Landing Page</div>
-        <div class="text-[11px] opacity-40 mt-0.5">หน้าแนะนำสินค้า, Campaign</div></div></div><div class="opt-card  flex items-center gap-3" onclick="pick('project_type','dashboard')">
-        <span class="text-2xl">📊</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">SaaS Dashboard</div>
-        <div class="text-[11px] opacity-40 mt-0.5">Dashboard, Analytics, Admin Panel</div></div></div><div class="opt-card  flex items-center gap-3" onclick="pick('project_type','ecommerce')">
-        <span class="text-2xl">🛒</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">E-Commerce</div>
-        <div class="text-[11px] opacity-40 mt-0.5">ร้านค้าออนไลน์, POS</div></div></div><div class="opt-card  flex items-center gap-3" onclick="pick('project_type','mobile')">
-        <span class="text-2xl">📱</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">Mobile Web App</div>
-        <div class="text-[11px] opacity-40 mt-0.5">PWA, Mobile-first App</div></div></div><div class="opt-card  flex items-center gap-3" onclick="pick('project_type','portal')">
-        <span class="text-2xl">🏢</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">Portal / Intranet</div>
-        <div class="text-[11px] opacity-40 mt-0.5">ระบบภายในองค์กร</div></div></div><div class="opt-card  flex items-center gap-3" onclick="pick('project_type','crm')">
-        <span class="text-2xl">🤝</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">CRM System</div>
-        <div class="text-[11px] opacity-40 mt-0.5">ระบบบริหารลูกค้าสัมพันธ์</div></div></div><div class="opt-card  flex items-center gap-3" onclick="pick('project_type','helpdesk')">
-        <span class="text-2xl">🎫</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">Helpdesk / Ticket</div>
-        <div class="text-[11px] opacity-40 mt-0.5">ระบบรับแจ้งปัญหา, IT Support</div></div></div><div class="opt-card  flex items-center gap-3" onclick="pick('project_type','other')">
-        <span class="text-2xl">✨</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">อื่นๆ</div>
-        <div class="text-[11px] opacity-40 mt-0.5">ระบุเอง</div></div></div></div></div>
-
-<!-- Nav Buttons -->
-<div class="flex justify-between items-center mt-5 gap-3" id="navButtons">
-  <button onclick="prevStep()" id="btnBack" class="btn btn-ghost" disabled="" style="opacity: 0.3;">← ย้อนกลับ</button>
-  <button onclick="nextStep()" id="btnNext" class="btn btn-primary">ถัดไป →</button>
-</div>
-
-<!-- Preview Modal -->
-<div id="previewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);">
-  <div class="glass p-6 w-full max-w-3xl max-h-[85vh] overflow-y-auto">
-    <div class="flex items-center justify-between mb-4">
-      <h3 class="text-lg font-bold grad-text">📝 Markdown Preview</h3>
-      <div class="flex gap-2">
-        <button onclick="downloadMd()" class="btn btn-sm btn-green">📥 Download .md</button>
-        <button onclick="closePreview()" class="btn btn-sm btn-ghost">✕ ปิด</button>
+      <div class="p-5">
+        <textarea id="detailPrompt" readonly class="w-full min-h-[55vh] glass rounded-2xl p-4 text-sm leading-7 outline-none"></textarea>
+        <div class="mt-4 flex justify-end">
+          <button onclick="copyDetail()" class="px-4 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500">📋 คัดลอก Prompt</button>
+        </div>
       </div>
     </div>
-    <div id="previewContent" class="md-preview"></div>
   </div>
-</div>
 
 <script>
-const CSRF = '322d695d1111a5e4f956758e4aef50ec0a116a965a101cf5ff09f359068c6a2c';
-const USER_ID = 219;
-let OPT = {};
-let step = 0, resultMode = false, savedId = null;
-let FD = {
-  project_type:'', project_name:'', audiences:[], ui_style:'', color_theme:'',
-  auth_type:'', features:[], workflow:'', notifications:[], tech_stacks:[],
-  ui_extras:[], responsive:[], deliverables:[], extras_text:''
-};
-
-const STEPS = [
-  {id:'project_type',  label:'ประเภทโปรเจค',   icon:'🎯', q:'คุณต้องการสร้างอะไร?',                   type:'select', ok:'project_types'},
-  {id:'project_name',  label:'ชื่อโปรเจค',      icon:'📝', q:'โปรเจคนี้ชื่ออะไร? เกี่ยวกับอะไร?',      type:'text',   ph:'เช่น ระบบจองห้องประชุม MeetSync สำหรับ SSB Group'},
-  {id:'audiences',     label:'กลุ่มผู้ใช้',     icon:'👥', q:'กลุ่มผู้ใช้งานหลักคือใคร?',               type:'multi',  ok:'audiences'},
-  {id:'ui_style',      label:'UI Style',        icon:'🎨', q:'ต้องการ Style แบบไหน?',                   type:'select', ok:'ui_styles'},
-  {id:'color_theme',   label:'โทนสี',           icon:'🎭', q:'ต้องการโทนสีหลักแบบไหน?',                 type:'color',  ok:'color_themes'},
-  {id:'auth_type',     label:'ระบบสิทธิ์',      icon:'🔐', q:'ต้องการระบบ Login / สิทธิ์แบบไหน?',       type:'select', ok:'auth_types'},
-  {id:'features',      label:'ฟีเจอร์',         icon:'🧩', q:'ต้องการฟีเจอร์อะไรบ้าง?',                 type:'multi',  ok:'features'},
-  {id:'workflow',       label:'Workflow',        icon:'🔄', q:'มี Workflow / ขั้นตอนอนุมัติไหม?',        type:'select', ok:'workflows'},
-  {id:'notifications', label:'แจ้งเตือน',       icon:'🔔', q:'ต้องการระบบแจ้งเตือนช่องทางไหนบ้าง?',     type:'multi',  ok:'notifications'},
-  {id:'tech_stacks',   label:'Tech Stack',      icon:'🛠️', q:'ใช้ Tech Stack อะไร?',                    type:'multi',  ok:'tech_stacks'},
-  {id:'ui_extras',     label:'UI Components',   icon:'✨', q:'ต้องการ UI Components พิเศษอะไรบ้าง?',    type:'multi',  ok:'ui_extras'},
-  {id:'responsive',    label:'Responsive',      icon:'📱', q:'รองรับ Responsive อุปกรณ์ไหนบ้าง?',       type:'multi',  ok:'responsive_options'},
-  {id:'deliverables',  label:'Deliverables',    icon:'📦', q:'ต้องการ Output อะไรบ้าง?',                 type:'multi',  ok:'deliverables'},
-  {id:'extras_text',   label:'รายละเอียดเพิ่ม', icon:'💡', q:'มีรายละเอียดเพิ่มเติมไหม? (ไม่บังคับ)',  type:'textarea', ph:'เช่น ต้องมี Dark/Light Mode, รองรับ TH/EN, Export CSV, workflow อนุมัติ 3 ขั้น, Buddhist Era ฯลฯ'},
+const steps = [
+  {
+    key:'projectType', icon:'🎯', title:'ประเภทโปรเจค', subtitle:'เลือกประเภทของระบบที่ต้องการสร้าง', type:'single',
+    options:[
+      ['🌐','Website','เว็บไซต์ทั่วไปสำหรับนำเสนอข้อมูลหรือบริการ'],
+      ['🧠','Web Application','ระบบเว็บที่มีฟังก์ชันโต้ตอบและจัดการข้อมูล'],
+      ['🚀','Landing Page','หน้าเดียวเพื่อแคมเปญ การตลาด หรือ conversion'],
+      ['📊','SaaS Dashboard','แดชบอร์ดสำหรับระบบ SaaS และการติดตาม KPI'],
+      ['🛒','E-Commerce','ร้านค้าออนไลน์ ตะกร้า สินค้า และคำสั่งซื้อ'],
+      ['📱','Mobile Web App','เว็บที่ออกแบบให้ใช้งานแบบ mobile-first'],
+      ['🏢','Portal / Intranet','ศูนย์รวมข้อมูลภายในองค์กร'],
+      ['🤝','CRM System','จัดการลูกค้า Lead Pipeline และกิจกรรม'],
+      ['🎫','Helpdesk / Ticket','จัดการ ticket ปัญหา SLA และผู้รับผิดชอบ'],
+      ['✨','อื่น ๆ','กำหนดประเภทโปรเจคเอง']
+    ]
+  },
+  { key:'projectName', icon:'📝', title:'ชื่อโปรเจค', subtitle:'ตั้งชื่อและอธิบายแนวคิดสั้น ๆ', type:'projectInfo' },
+  {
+    key:'users', icon:'👥', title:'กลุ่มผู้ใช้', subtitle:'เลือกกลุ่มผู้ใช้งานหลักของระบบ', type:'multi',
+    options:[
+      ['👨‍💼','ผู้ดูแลระบบ','Admin / Super Admin ที่จัดการระบบทั้งหมด'],
+      ['🧑‍💻','พนักงาน','Staff หรือผู้ใช้งานภายในองค์กร'],
+      ['👤','ลูกค้าทั่วไป','End user หรือผู้รับบริการ'],
+      ['🩺','บุคลากรวิชาชีพ','แพทย์ พยาบาล นักวิชาชีพ หรือผู้เชี่ยวชาญ'],
+      ['📈','ผู้บริหาร','ผู้บริหารที่ต้องการ Dashboard และรายงาน'],
+      ['🤝','Partner','คู่ค้า Vendor หรือผู้ร่วมธุรกิจ'],
+      ['🌐','Guest','ผู้เยี่ยมชมที่ยังไม่ได้เข้าสู่ระบบ'],
+      ['✨','อื่น ๆ','เพิ่ม persona หรือกลุ่มผู้ใช้เอง']
+    ]
+  },
+  {
+    key:'uiStyle', icon:'🎨', title:'UI Style', subtitle:'กำหนดสไตล์ภาพรวมของอินเทอร์เฟซ', type:'multi',
+    options:[
+      ['🪟','Glassmorphism','โปร่งใส เบลอ ฉากหลัง และแสงเรือง'],
+      ['⚪','Minimal','สะอาด เรียบ มี white space ชัดเจน'],
+      ['🧊','Neumorphism','นูน-ยุบด้วยเงานุ่มแบบ soft UI'],
+      ['🧱','Material','โครงสร้างชัด การ์ด ลำดับชั้นตาม Material Design'],
+      ['🎯','Flat UI','สีชัด รูปทรงตรง อ่านง่าย ไม่เน้นเงา'],
+      ['🏢','Corporate','มืออาชีพ สุภาพ เหมาะกับองค์กร'],
+      ['🤖','Futuristic','ล้ำสมัย เทคโนโลยีสูง และมี visual impact'],
+      ['🧩','Bento Grid','การ์ดหลายขนาดแบบ dashboard สมัยใหม่']
+    ]
+  },
+  {
+    key:'theme', icon:'🎭', title:'โทนสี', subtitle:'กำหนด color theme และ mood ของระบบ', type:'multi',
+    options:[
+      ['🌙','Dark Mode','พื้นเข้ม คอนทราสต์สูง'],
+      ['☀️','Light Mode','พื้นสว่าง อ่านง่าย'],
+      ['🔵','Blue / Indigo','ดูทันสมัย น่าเชื่อถือ'],
+      ['🟣','Purple / Gradient','สร้างความโดดเด่นแบบ AI / Tech'],
+      ['🟢','Green / Teal','สดใหม่ สุขภาพ หรือ sustainability'],
+      ['🟠','Warm / Orange','เป็นมิตร พลังงานสูง'],
+      ['🎨','Brand Color','ยึดสีหลักของแบรนด์'],
+      ['🌈','Custom Gradient','ใช้ gradient หลายระดับ']
+    ]
+  },
+  {
+    key:'roles', icon:'🔐', title:'ระบบสิทธิ์', subtitle:'กำหนด roles และ permission ที่ต้องใช้', type:'multi',
+    options:[
+      ['👑','Super Admin','ควบคุมระบบ ผู้ใช้ และการตั้งค่าทั้งหมด'],
+      ['🛡️','Admin','จัดการข้อมูลหลักและรายงาน'],
+      ['👤','User','ผู้ใช้งานทั่วไปตามสิทธิ์ที่ได้รับ'],
+      ['👀','Guest','ดูข้อมูลบางส่วนโดยไม่ต้องมีสิทธิ์สูง'],
+      ['🧑‍💼','Manager','อนุมัติ ตรวจสอบ และดูภาพรวมทีม'],
+      ['✍️','Editor','สร้างและแก้ไขเนื้อหา'],
+      ['🔎','Auditor','อ่าน log / audit trail โดยไม่แก้ไขข้อมูล'],
+      ['✨','Custom Roles','เพิ่ม role เฉพาะของระบบ']
+    ]
+  },
+  {
+    key:'features', icon:'🧩', title:'ฟีเจอร์', subtitle:'เลือกความสามารถหลักที่ต้องการในระบบ', type:'multi',
+    options:[
+      ['📝','CRUD','เพิ่ม ดู แก้ไข ลบข้อมูล'],
+      ['📊','Dashboard','KPI cards, charts และสรุปภาพรวม'],
+      ['📈','Reports','รายงานตามช่วงเวลาและตัวกรอง'],
+      ['⬇️','Export','Export CSV / Excel / PDF'],
+      ['🔎','Search & Filter','ค้นหา กรอง จัดเรียงข้อมูล'],
+      ['📎','File Upload','อัปโหลดและจัดการไฟล์แนบ'],
+      ['🧾','Data Tables','ตารางข้อมูล pagination และ sorting'],
+      ['🧠','AI Assistant','ผู้ช่วย AI สำหรับสรุปหรือสร้างเนื้อหา'],
+      ['📅','Calendar','ปฏิทิน นัดหมาย และ scheduling'],
+      ['✅','Approval Flow','อนุมัติหลายขั้นพร้อมสถานะ'],
+      ['🕓','Audit Log','เก็บประวัติการเปลี่ยนแปลง'],
+      ['🔗','API Integration','เชื่อมต่อบริการภายนอก']
+    ]
+  },
+  { key:'workflow', icon:'🔄', title:'Workflow', subtitle:'กำหนด flow การทำงานของระบบ', type:'workflow' },
+  {
+    key:'notifications', icon:'🔔', title:'แจ้งเตือน', subtitle:'เลือกช่องทาง notification ที่ต้องการ', type:'multi',
+    options:[
+      ['🔔','In-App','แจ้งเตือนภายในเว็บแอป'],
+      ['📧','Email','ส่งอีเมลตามเหตุการณ์'],
+      ['💚','LINE','LINE OA / Messaging API'],
+      ['📱','SMS','ข้อความมือถือสำหรับเหตุการณ์สำคัญ'],
+      ['🌐','Web Push','Browser push notification'],
+      ['📨','Webhook','ส่ง event ไปยังระบบภายนอก'],
+      ['⏰','Scheduled','แจ้งเตือนตามเวลา / recurring'],
+      ['🚨','Escalation','ยกระดับแจ้งเตือนเมื่อเกิน SLA']
+    ]
+  },
+  {
+    key:'tech', icon:'🛠️', title:'Tech Stack', subtitle:'เลือกเทคโนโลยีสำหรับพัฒนาเว็บแอป', type:'multi',
+    options:[
+      ['🐘','PHP + MySQL','เหมาะกับ XAMPP / shared hosting'],
+      ['📜','Vanilla JavaScript','Frontend เบา ไม่ใช้ framework'],
+      ['🎨','Tailwind CSS','Utility-first CSS ผ่าน CDN หรือ build'],
+      ['⚙️','Google Apps Script','Backend + Google Sheets'],
+      ['🟢','Node.js','Backend JavaScript / API'],
+      ['⚛️','React','Component-based frontend'],
+      ['▲','Next.js','Full-stack React framework'],
+      ['🔥','Firebase','Auth / Firestore / Storage'],
+      ['⚡','Supabase','Postgres / Auth / Realtime / Storage'],
+      ['🐬','MariaDB','ฐานข้อมูล relational ใช้แทน MySQL']
+    ]
+  },
+  {
+    key:'components', icon:'✨', title:'UI Components', subtitle:'เลือกองค์ประกอบ UI ที่ต้องการใช้', type:'multi',
+    options:[
+      ['🗂️','Cards','สรุปข้อมูลหรือกลุ่มเนื้อหา'],
+      ['📋','Tables','ตารางข้อมูล responsive'],
+      ['🪟','Modals','หน้าต่างยืนยัน/ฟอร์ม overlay'],
+      ['📊','Charts','Line, bar, doughnut, area chart'],
+      ['🧭','Tabs','แบ่งข้อมูลหลายหมวดในพื้นที่เดียว'],
+      ['🧱','Sidebar','เมนูด้านข้างสำหรับแอปขนาดใหญ่'],
+      ['🔽','Dropdown','เลือกคำสั่งหรือตัวกรอง'],
+      ['🧙','Wizard','ขั้นตอนหลายหน้าแบบ guided flow'],
+      ['🏷️','Badges','สถานะ priority / tag'],
+      ['🔍','Command Palette','ค้นหาเมนูหรือคำสั่งแบบรวดเร็ว']
+    ]
+  },
+  {
+    key:'responsive', icon:'📱', title:'Responsive', subtitle:'กำหนดรูปแบบการรองรับหน้าจอ', type:'single',
+    options:[
+      ['📱','Mobile First','ออกแบบจากมือถือก่อน แล้วขยายขึ้น'],
+      ['🖥️','Desktop First','เหมาะกับ dashboard ที่เน้นจอใหญ่'],
+      ['🔁','Fully Responsive','รองรับมือถือ แท็บเล็ต และ desktop เท่าเทียม'],
+      ['🧩','Adaptive Layout','ปรับ layout ตาม breakpoint แบบเฉพาะ'],
+      ['📲','PWA Ready','ออกแบบให้ต่อยอดติดตั้งบนมือถือได้']
+    ]
+  },
+  {
+    key:'deliverables', icon:'📦', title:'Deliverables', subtitle:'เลือกสิ่งที่ต้องการให้ AI ส่งมอบ', type:'multi',
+    options:[
+      ['💻','Full Source Code','โค้ดพร้อมรันทุกไฟล์'],
+      ['📄','Single HTML File','รวม HTML + Tailwind CDN + Vanilla JS'],
+      ['🗄️','Database Schema','ไฟล์ SQL และตัวอย่างข้อมูล'],
+      ['📘','README','คู่มือติดตั้งและใช้งาน'],
+      ['🧪','Sample Data','ข้อมูล demo สำหรับทดสอบระบบ'],
+      ['🔐','Authentication','ระบบสมาชิกและ session/auth'],
+      ['🚀','Deployment Guide','วิธี deploy production'],
+      ['🧯','Validation & Error Handling','ตรวจข้อมูลและแจ้ง error ครบ'],
+      ['📱','Responsive QA','ตรวจ UI ในทุก breakpoint']
+    ]
+  },
+  { key:'extra', icon:'💡', title:'รายละเอียดเพิ่ม', subtitle:'ใส่ข้อกำหนดพิเศษที่อยากให้ AI ปฏิบัติตาม', type:'textarea' }
 ];
 
-document.addEventListener('DOMContentLoaded', async () => {
-  try {
-    const r = await fetch('api.php?action=load_options');
-    const j = await r.json();
-    if (j.success) OPT = j.data;
-  } catch(e) {}
-  render();
+const defaultState = {
+  projectType: '',
+  projectName: { name:'UI Prompt Builder', description:'เครื่องมือช่วยสร้าง prompt สำหรับออกแบบ UI และ Web Application' },
+  users: [],
+  uiStyle: ['Glassmorphism','Futuristic'],
+  theme: ['Dark Mode','Blue / Indigo','Purple / Gradient'],
+  roles: ['Super Admin','Admin','User'],
+  features: ['CRUD','Dashboard','Reports','Search & Filter','Audit Log'],
+  workflow: '',
+  notifications: ['In-App'],
+  tech: ['Vanilla JavaScript','Tailwind CSS'],
+  components: ['Cards','Tables','Modals','Charts','Tabs','Wizard'],
+  responsive: 'Fully Responsive',
+  deliverables: ['Full Source Code','Single HTML File','README','Validation & Error Handling'],
+  extra: ''
+};
+
+let appState = JSON.parse(localStorage.getItem('uipb_state') || 'null') || structuredClone(defaultState);
+let currentStep = Number(localStorage.getItem('uipb_step') || 1);
+let maxVisited = Number(localStorage.getItem('uipb_maxVisited') || 1);
+let displayName = localStorage.getItem('uipb_user') || 'Demo User';
+
+const $ = (id) => document.getElementById(id);
+
+function persist() {
+  localStorage.setItem('uipb_state', JSON.stringify(appState));
+  localStorage.setItem('uipb_step', currentStep);
+  localStorage.setItem('uipb_maxVisited', maxVisited);
+}
+
+function escapeHtml(str='') {
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+}
+
+function renderStepNav() {
+  $('stepNav').innerHTML = steps.map((s,i) => {
+    const n = i+1;
+    const cls = n===currentStep ? 'active' : n<currentStep || n<=maxVisited ? 'done' : '';
+    const clickable = n <= maxVisited;
+    return `<button ${clickable?`onclick="jumpStep(${n})"`:''} class="step-pill shrink-0 min-w-[78px] px-3 py-2 rounded-2xl border border-white/10 bg-white/5 ${cls} ${clickable?'cursor-pointer':'cursor-not-allowed opacity-60'}">
+      <div class="text-lg">${s.icon}</div>
+      <div class="text-[11px] mt-1 whitespace-nowrap">${n}</div>
+    </button>`;
+  }).join('');
+}
+
+function renderStep() {
+  const s = steps[currentStep-1];
+  $('stepCounter').textContent = `ขั้นตอนที่ ${currentStep} / 14`;
+  $('stepTitle').textContent = `${s.icon} ${s.title}`;
+  $('stepSubtitle').textContent = s.subtitle;
+  $('stepIcon').textContent = s.icon;
+
+  const pct = Math.round(currentStep/14*100);
+  $('progressBar').style.width = `${pct}%`;
+  $('progressText').textContent = `${currentStep} / 14`;
+  $('percentText').textContent = `${pct}%`;
+  $('prevBtn').disabled = currentStep === 1;
+  $('nextBtn').textContent = currentStep===14 ? '✨ สร้าง Prompt' : 'ถัดไป →';
+
+  renderStepNav();
+
+  let html = '';
+  if (s.type === 'single' || s.type === 'multi') {
+    html = `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">`;
+    const value = appState[s.key];
+    for (const [emoji,name,desc] of s.options) {
+      const selected = s.type==='single' ? value===name : (value||[]).includes(name);
+      html += `<button onclick="toggleOption('${s.key}', '${jsq(name)}', '${s.type}')" class="option-card text-left p-4 rounded-2xl border border-white/10 bg-white/[0.035] ${selected?'selected':''}">
+        <div class="flex gap-3">
+          <div class="w-11 h-11 shrink-0 rounded-xl grid place-items-center text-xl bg-white/5 border border-white/10">${emoji}</div>
+          <div>
+            <div class="font-semibold">${escapeHtml(name)}</div>
+            <div class="text-xs text-slate-400 mt-1 leading-5">${escapeHtml(desc)}</div>
+          </div>
+        </div>
+      </button>`;
+    }
+    html += `</div>`;
+    html += `<div class="mt-4"><input value="${escapeHtml(appState[s.key+'_custom']||'')}" oninput="setCustom('${s.key}', this.value)" placeholder="ระบุเพิ่มเติม..." class="w-full glass rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-sky-500/50"></div>`;
+  }
+
+  if (s.type === 'projectInfo') {
+    html = `
+      <div class="grid lg:grid-cols-2 gap-4">
+        <label class="block">
+          <span class="text-sm font-medium">ชื่อโปรเจค</span>
+          <input id="projectNameInput" value="${escapeHtml(appState.projectName?.name||'')}" oninput="updateProjectInfo()" placeholder="เช่น CRM Dashboard" class="mt-2 w-full glass rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-sky-500/50">
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium">Tagline / คำอธิบายสั้น</span>
+          <input id="projectDescInput" value="${escapeHtml(appState.projectName?.description||'')}" oninput="updateProjectInfo()" placeholder="ระบบสำหรับ..." class="mt-2 w-full glass rounded-2xl px-4 py-3.5 outline-none focus:ring-2 focus:ring-sky-500/50">
+        </label>
+      </div>`;
+  }
+
+  if (s.type === 'workflow') {
+    html = `
+      <div class="space-y-4">
+        <div class="grid md:grid-cols-3 gap-3">
+          ${[
+            ['🧭','Guided Workflow','เริ่มจาก login → dashboard → ทำรายการ → review → save'],
+            ['✅','Approval Workflow','create → submit → review → approve/reject → notify'],
+            ['🎫','Ticket Workflow','create ticket → assign → in progress → resolve → close']
+          ].map(([e,t,d])=>`<button onclick="appendWorkflow('${jsq(t)}')" class="option-card text-left p-4 rounded-2xl border border-white/10 bg-white/[0.035]"><div class="text-xl">${e}</div><div class="font-semibold mt-2">${t}</div><div class="text-xs text-slate-400 mt-1">${d}</div></button>`).join('')}
+        </div>
+        <textarea id="workflowInput" oninput="appState.workflow=this.value;persist()" class="w-full min-h-[220px] glass rounded-2xl p-4 outline-none focus:ring-2 focus:ring-sky-500/50" placeholder="อธิบาย workflow เช่น
+1. ผู้ใช้เข้าสู่ระบบ
+2. เปิด dashboard
+3. เพิ่มรายการใหม่
+4. ระบบตรวจสอบข้อมูล
+5. ส่งให้ผู้อนุมัติ
+6. บันทึก audit log และแจ้งเตือน">${escapeHtml(appState.workflow||'')}</textarea>
+      </div>`;
+  }
+
+  if (s.type === 'textarea') {
+    html = `<textarea oninput="appState.extra=this.value;persist()" class="w-full min-h-[320px] glass rounded-2xl p-4 outline-none focus:ring-2 focus:ring-sky-500/50" placeholder="ตัวอย่าง: ใช้ SweetAlert2 สำหรับ alert, ต้องมี loading state, empty state, validation, responsive, animation, mock data...">${escapeHtml(appState.extra||'')}</textarea>`;
+  }
+
+  $('stepContent').innerHTML = html;
+  persist();
+}
+
+function jsq(s) { return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+
+function toggleOption(key, name, type) {
+  if (type === 'single') {
+    appState[key] = name;
+  } else {
+    if (!Array.isArray(appState[key])) appState[key] = [];
+    const i = appState[key].indexOf(name);
+    if (i >= 0) appState[key].splice(i,1); else appState[key].push(name);
+  }
+  persist(); renderStep();
+}
+
+function setCustom(key, value) {
+  appState[key+'_custom'] = value;
+  persist();
+}
+
+function updateProjectInfo() {
+  appState.projectName = {
+    name: $('projectNameInput').value,
+    description: $('projectDescInput').value
+  };
+  persist();
+}
+
+function appendWorkflow(type) {
+  const samples = {
+    'Guided Workflow': '1. ผู้ใช้เข้าสู่ระบบ\n2. เปิดหน้า Dashboard\n3. เลือกเมนูหรือสร้างรายการใหม่\n4. กรอกข้อมูลและ validate\n5. บันทึกข้อมูล\n6. แสดงผลสำเร็จและอัปเดต dashboard',
+    'Approval Workflow': '1. ผู้ใช้สร้างรายการ\n2. ส่งรายการเพื่ออนุมัติ\n3. ผู้ตรวจสอบ review\n4. อนุมัติ / ตีกลับ / ปฏิเสธ\n5. ระบบบันทึก audit log\n6. แจ้งเตือนผู้เกี่ยวข้อง',
+    'Ticket Workflow': '1. ผู้ใช้สร้าง ticket\n2. ระบบจัดหมวดหมู่และกำหนด priority\n3. Assign ให้ผู้รับผิดชอบ\n4. เปลี่ยนสถานะเป็น In Progress\n5. บันทึกการแก้ไข\n6. Resolve → Confirm → Close'
+  };
+  appState.workflow = samples[type] || '';
+  persist(); renderStep();
+}
+
+function jumpStep(n){ if(n<=maxVisited){ currentStep=n; renderStep(); window.scrollTo({top:0,behavior:'smooth'});} }
+function prevStep(){ if(currentStep>1){currentStep--;renderStep();window.scrollTo({top:0,behavior:'smooth'});} }
+
+function nextStep(){
+  if(currentStep===14){ generatePrompt(); return; }
+  currentStep++;
+  maxVisited = Math.max(maxVisited, currentStep);
+  persist(); renderStep();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function clearCurrentStep(){
+  const s = steps[currentStep-1];
+  if (s.type==='multi') appState[s.key] = [];
+  else if (s.type==='single') appState[s.key] = '';
+  else if (s.type==='projectInfo') appState.projectName = {name:'',description:''};
+  else appState[s.key] = '';
+  appState[s.key+'_custom'] = '';
+  persist(); renderStep();
+}
+
+function arrWithCustom(key){
+  const v = appState[key];
+  const custom = appState[key+'_custom'];
+  if(Array.isArray(v)) return [...v, ...(custom ? [custom] : [])];
+  return [v, ...(custom ? [custom] : [])].filter(Boolean);
+}
+
+function generatePromptText() {
+  const name = appState.projectName?.name || 'Web Application';
+  const desc = appState.projectName?.description || '';
+  const list = key => arrWithCustom(key).join(', ') || 'ให้ AI เสนอแนวทางที่เหมาะสม';
+
+  return `# Prompt: สร้างเว็บแอป "${name}"
+
+## 🎯 ภารกิจ
+สร้างเว็บแอปชื่อ **"${name}"**
+${desc ? `คำอธิบาย: ${desc}` : ''}
+
+ออกแบบและพัฒนาให้พร้อมใช้งานจริง โดยเน้น UX/UI ที่สวยงาม ทันสมัย ใช้งานง่าย Responsive และมีโครงสร้างโค้ดที่อ่านง่าย แยกส่วนชัดเจน
+
+## 1. ประเภทโปรเจค
+${list('projectType')}
+
+## 2. กลุ่มผู้ใช้เป้าหมาย
+${list('users')}
+
+## 3. UI / Visual Style
+- Style: ${list('uiStyle')}
+- Theme / Color mood: ${list('theme')}
+- ใช้ typography ที่อ่านง่ายทั้งภาษาไทยและอังกฤษ
+- มี visual hierarchy ชัดเจน
+- มี hover, focus, active, loading, empty และ error states
+- แอนิเมชัน transition ควรนุ่มนวล ไม่รบกวนการใช้งาน
+
+## 4. Roles & Permissions
+${list('roles')}
+
+ออกแบบ permission ให้เหมาะกับแต่ละ role และป้องกันการเข้าถึงข้อมูลหรือเมนูที่ไม่มีสิทธิ์
+
+## 5. ฟีเจอร์หลัก
+${list('features')}
+
+ฟีเจอร์ทุกส่วนควรมี validation, feedback เมื่อทำรายการสำเร็จ/ผิดพลาด และรองรับข้อมูลจำนวนมากอย่างเหมาะสม
+
+## 6. Workflow
+${appState.workflow || 'ออกแบบ workflow หลักของระบบตั้งแต่ผู้ใช้เข้าสู่ระบบ → ทำงานหลัก → บันทึก → ตรวจสอบผลลัพธ์ → แจ้งเตือน'}
+
+## 7. Notifications
+${list('notifications')}
+
+## 8. Tech Stack
+${list('tech')}
+
+ให้เลือกแนวทาง implementation ที่เรียบง่าย ดูแลต่อได้ และลด dependency ที่ไม่จำเป็น
+
+## 9. UI Components
+${list('components')}
+
+ทุก component ต้อง responsive และใช้รูปแบบ visual language เดียวกันทั้งระบบ
+
+## 10. Responsive Strategy
+${list('responsive')}
+
+รองรับอย่างน้อย:
+- Mobile
+- Tablet
+- Laptop
+- Desktop
+- Large desktop
+
+## 11. Deliverables
+${list('deliverables')}
+
+## 12. ข้อกำหนดด้านคุณภาพ
+- โค้ดต้องอ่านง่าย มีชื่อ function/variable ที่สื่อความหมาย
+- รองรับ UTF-8 และภาษาไทย
+- หลีกเลี่ยง inline style ที่ไม่จำเป็น
+- มี reusable UI patterns
+- ตรวจสอบ XSS / validation ตามความเหมาะสม
+- แสดง confirmation ก่อนลบข้อมูล
+- ใช้ SweetAlert2 หากมีการแจ้งเตือนหรือยืนยันที่สำคัญ
+- มี loading indicator เมื่อทำงาน async
+- มี empty state เมื่อไม่มีข้อมูล
+- มี graceful error state เมื่อ API หรือข้อมูลผิดพลาด
+- รองรับ keyboard navigation ในส่วนสำคัญ
+- คำนึงถึง accessibility และ contrast
+
+## 13. รายละเอียดเพิ่มเติม
+${appState.extra || 'ไม่มีข้อกำหนดเพิ่มเติม'}
+
+## 14. รูปแบบผลลัพธ์ที่ต้องการจาก AI
+ให้สร้างระบบจริง ไม่ใช่ mockup อย่างเดียว
+หากมีหลายไฟล์ ให้ระบุชื่อไฟล์และโค้ดของแต่ละไฟล์อย่างชัดเจน
+หากเป็น Single-file WebApp ให้รวม HTML + Tailwind CSS CDN + Vanilla JavaScript ในไฟล์เดียว
+เตรียม sample data เพื่อให้ทดสอบ UI และ workflow ได้ทันที
+
+---
+**เป้าหมาย:** ได้เว็บแอปที่ดูสวยระดับ production, มี UX ที่ดี, พร้อมนำไปพัฒนาต่อหรือ deploy ได้จริง`;
+}
+
+function generatePrompt(){
+  const txt = generatePromptText();
+  $('generatedPrompt').value = txt;
+  $('resultModal').classList.remove('hidden');
+  $('resultModal').classList.add('flex');
+}
+
+function closeResult(){ $('resultModal').classList.add('hidden'); $('resultModal').classList.remove('flex'); }
+
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+  }
+  Swal.fire({icon:'success',title:'คัดลอกแล้ว',text:'Prompt ถูกคัดลอกไปยัง Clipboard',timer:1300,showConfirmButton:false,background:'#0f172a',color:'#fff'});
+}
+function copyGenerated(){ copyText($('generatedPrompt').value); }
+
+function getHistory(){ return JSON.parse(localStorage.getItem('uipb_history') || '[]'); }
+function setHistory(items){ localStorage.setItem('uipb_history', JSON.stringify(items)); }
+
+function savePrompt(isPublic){
+  const generated = $('generatedPrompt').value.trim();
+  if(!generated) return;
+  const items = getHistory();
+  const item = {
+    id: Date.now(),
+    title: appState.projectName?.name || 'Untitled Prompt',
+    projectType: arrWithCustom('projectType').join(', '),
+    prompt: generated,
+    answers: structuredClone(appState),
+    isPublic: !!isPublic,
+    views: 0,
+    createdAt: new Date().toISOString()
+  };
+  items.unshift(item);
+  setHistory(items);
+  Swal.fire({
+    icon:'success',
+    title:'บันทึกแล้ว',
+    text:isPublic?'Prompt นี้ถูกเปิดเป็น Public แล้ว':'Prompt ถูกบันทึกใน History',
+    confirmButtonText:'ดูประวัติ',
+    showCancelButton:true,
+    cancelButtonText:'อยู่หน้านี้',
+    background:'#0f172a',color:'#fff',
+    confirmButtonColor:'#4f46e5'
+  }).then(r=>{ if(r.isConfirmed){ closeResult(); showView('history'); }});
+}
+
+function renderHistory(){
+  const items = getHistory();
+  if(!items.length){
+    $('historyList').innerHTML = `<div class="lg:col-span-2 glass rounded-3xl p-10 text-center"><div class="text-5xl">📭</div><h3 class="text-xl font-bold mt-4">ยังไม่มี Prompt ที่บันทึกไว้</h3><p class="text-slate-400 mt-2">สร้าง Prompt แรกของคุณ แล้วกดบันทึก</p></div>`;
+    return;
+  }
+  $('historyList').innerHTML = items.map(x=>`
+    <article class="glass rounded-3xl p-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-xs px-2 py-1 rounded-lg ${x.isPublic?'bg-emerald-500/15 text-emerald-300':'bg-slate-500/15 text-slate-300'}">${x.isPublic?'🌍 Public':'🔒 Private'}</span>
+          <h3 class="text-xl font-bold mt-3">${escapeHtml(x.title)}</h3>
+          <div class="text-sm text-slate-400 mt-1">${escapeHtml(x.projectType || 'Web Application')}</div>
+        </div>
+        <button onclick="deletePrompt(${x.id})" class="w-9 h-9 rounded-xl hover:bg-red-500/10 hover:text-red-300">🗑️</button>
+      </div>
+      <p class="text-sm text-slate-400 mt-4 line-clamp-3">${escapeHtml(x.prompt.slice(0,180))}...</p>
+      <div class="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2">
+        <button onclick="openDetail(${x.id})" class="glass px-3 py-2 rounded-xl text-sm hover:bg-white/10">👁️ ดู</button>
+        <button onclick="copySaved(${x.id})" class="glass px-3 py-2 rounded-xl text-sm hover:bg-white/10">📋 คัดลอก</button>
+        <button onclick="togglePublic(${x.id})" class="glass px-3 py-2 rounded-xl text-sm hover:bg-white/10">${x.isPublic?'🔒 Private':'🌍 Public'}</button>
+        <button onclick="loadPrompt(${x.id})" class="ml-auto text-sm text-sky-300 hover:text-sky-200">แก้ไขใน Builder →</button>
+      </div>
+    </article>`).join('');
+}
+
+function renderPublic(){
+  const q = ($('publicSearch')?.value || '').toLowerCase();
+  let items = getHistory().filter(x=>x.isPublic);
+  items = items.filter(x => (x.title+' '+x.projectType+' '+x.prompt).toLowerCase().includes(q));
+  if(!items.length){
+    $('publicList').innerHTML = `<div class="lg:col-span-2 xl:col-span-3 glass rounded-3xl p-10 text-center"><div class="text-5xl">🌌</div><h3 class="text-xl font-bold mt-4">ยังไม่มี Public Prompt</h3><p class="text-slate-400 mt-2">เปิด Prompt ใน History ให้เป็น Public เพื่อแสดงที่นี่</p></div>`;
+    return;
+  }
+  $('publicList').innerHTML = items.map(x=>`
+    <article class="glass rounded-3xl p-5 flex flex-col">
+      <div class="text-xs text-emerald-300">🌍 Public Prompt</div>
+      <h3 class="text-lg font-bold mt-2">${escapeHtml(x.title)}</h3>
+      <div class="text-sm text-slate-400 mt-1">${escapeHtml(x.projectType||'')}</div>
+      <p class="text-sm text-slate-400 mt-4 line-clamp-5 flex-1">${escapeHtml(x.prompt.slice(0,240))}...</p>
+      <div class="mt-4 pt-4 border-t border-white/10 flex items-center gap-2">
+        <button onclick="openDetail(${x.id},true)" class="glass px-3 py-2 rounded-xl text-sm">👁️ ดู</button>
+        <button onclick="copySaved(${x.id})" class="px-3 py-2 rounded-xl text-sm bg-gradient-to-r from-sky-500 to-indigo-500">📋 คัดลอก</button>
+        <span class="ml-auto text-xs text-slate-500">👁 ${x.views||0}</span>
+      </div>
+    </article>`).join('');
+}
+
+function openDetail(id, countView=false){
+  const items=getHistory(); const x=items.find(a=>a.id===id); if(!x)return;
+  if(countView){ x.views=(x.views||0)+1; setHistory(items); renderPublic(); }
+  $('detailTitle').textContent=x.title;
+  $('detailPrompt').value=x.prompt;
+  $('detailModal').classList.remove('hidden'); $('detailModal').classList.add('flex');
+}
+function closeDetail(){ $('detailModal').classList.add('hidden'); $('detailModal').classList.remove('flex'); }
+function copyDetail(){ copyText($('detailPrompt').value); }
+function copySaved(id){ const x=getHistory().find(a=>a.id===id); if(x) copyText(x.prompt); }
+
+function deletePrompt(id){
+  Swal.fire({
+    title:'ลบ Prompt นี้?',
+    text:'การลบไม่สามารถย้อนกลับได้',
+    icon:'warning', showCancelButton:true,
+    confirmButtonText:'ลบ', cancelButtonText:'ยกเลิก',
+    confirmButtonColor:'#dc2626',
+    background:'#0f172a', color:'#fff'
+  }).then(r=>{
+    if(r.isConfirmed){
+      setHistory(getHistory().filter(x=>x.id!==id));
+      renderHistory(); renderPublic();
+    }
+  });
+}
+
+function togglePublic(id){
+  const items=getHistory(); const x=items.find(a=>a.id===id); if(!x)return;
+  x.isPublic=!x.isPublic; setHistory(items); renderHistory(); renderPublic();
+}
+
+function loadPrompt(id){
+  const x=getHistory().find(a=>a.id===id); if(!x)return;
+  appState=structuredClone(x.answers || defaultState);
+  currentStep=1; maxVisited=14; persist(); showView('builder'); renderStep();
+}
+
+function exportHistory(){
+  const blob = new Blob([JSON.stringify(getHistory(),null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='ui-prompt-builder-history.json'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function showView(view){
+  ['builder','history','public'].forEach(v=>{
+    $(v+'View').classList.toggle('hidden', v!==view);
+    const b=document.querySelector(`[data-view-btn="${v}"]`);
+    if(b) b.classList.toggle('bg-white/10', v===view);
+  });
+  $('progressBar').parentElement.classList.toggle('hidden', view!=='builder');
+  if(view==='history') renderHistory();
+  if(view==='public') renderPublic();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleTheme(){
+  document.documentElement.classList.toggle('light');
+  document.documentElement.classList.toggle('dark');
+  const light=document.documentElement.classList.contains('light');
+  document.body.className = `min-h-screen transition-colors duration-300 ${light?'bg-slate-100 text-slate-900':'bg-[#0b1020] text-slate-100'}`;
+  $('themeBtn').textContent=light?'☀️':'🌙';
+  localStorage.setItem('uipb_theme',light?'light':'dark');
+}
+function initTheme(){
+  const theme=localStorage.getItem('uipb_theme')||'dark';
+  if(theme==='light'){ document.documentElement.classList.add('light'); document.body.className='min-h-screen bg-slate-100 text-slate-900 transition-colors duration-300'; $('themeBtn').textContent='☀️';}
+  else document.documentElement.classList.add('dark');
+}
+function toggleFullscreen(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+  else document.exitFullscreen?.();
+}
+
+function editDisplayName(){
+  Swal.fire({
+    title:'ชื่อผู้ใช้',
+    input:'text',
+    inputValue:displayName,
+    showCancelButton:true,
+    confirmButtonText:'บันทึก',
+    cancelButtonText:'ยกเลิก',
+    background:'#0f172a',color:'#fff'
+  }).then(r=>{
+    if(r.isConfirmed && r.value?.trim()){
+      displayName=r.value.trim();
+      localStorage.setItem('uipb_user',displayName);
+      $('navUser').textContent=displayName;
+    }
+  });
+}
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ closeResult(); closeDetail(); }
+  if((e.ctrlKey||e.metaKey) && e.key==='Enter' && !$('builderView').classList.contains('hidden')) nextStep();
 });
 
-// ── Render ──
-function render() {
-  if (resultMode) { renderResult(); return; }
-  const s = STEPS[step];
-  const pct = ((step+1)/STEPS.length)*100;
-  document.getElementById('progressBar').style.width = pct+'%';
-
-  // Dots
-  let dots = '';
-  STEPS.forEach((st,i) => {
-    const c = i===step?'active':(i<step?'done':'future');
-    dots += `<div class="step-dot ${c}" onclick="goTo(${i})" title="${st.label}">${st.icon}</div>`;
-  });
-  dots += `<div class="step-dot ${resultMode?'active':'future'}">🎉</div>`;
-  document.getElementById('stepDots').innerHTML = dots;
-
-  const opts = s.ok ? (OPT[s.ok]||[]) : [];
-  let html = `
-    <div class="flex items-center gap-3 mb-5 sm:mb-6">
-      <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center text-xl sm:text-2xl shrink-0"
-           style="background:linear-gradient(135deg,rgba(56,189,248,0.12),rgba(129,140,248,0.12));border:1px solid rgba(56,189,248,0.25);">${s.icon}</div>
-      <div class="min-w-0">
-        <div class="text-[10px] sm:text-xs opacity-40 font-medium">ขั้นตอนที่ ${step+1} / ${STEPS.length} — ${s.label}</div>
-        <div class="text-base sm:text-xl font-bold q-title">${s.q}</div>
-      </div>
-    </div>`;
-
-  if (s.type==='select') {
-    html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">';
-    opts.forEach(o => {
-      const sel = FD[s.id]===o.value?'selected':'';
-      html += `<div class="opt-card ${sel} flex items-center gap-3" onclick="pick('${s.id}','${o.value}')">
-        <span class="text-2xl">${o.icon||'📦'}</span>
-        <div class="flex-1 min-w-0"><div class="font-semibold text-sm">${o.label}</div>
-        ${o.description?`<div class="text-[11px] opacity-40 mt-0.5">${o.description}</div>`:''}</div></div>`;
-    });
-    html += '</div>';
-  }
-  else if (s.type==='multi') {
-    html += '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">';
-    opts.forEach(o => {
-      const arr = FD[s.id]||[];
-      const sel = arr.includes(o.value)?'selected':'';
-      html += `<div class="opt-card ${sel} flex items-center gap-3" onclick="toggle('${s.id}','${o.value}')">
-        <span class="text-2xl">${o.icon||'📦'}</span>
-        <div class="font-semibold text-sm flex-1">${o.label}</div>
-        <div class="check-box">${sel?'✓':''}</div></div>`;
-    });
-    html += '</div>';
-  }
-  else if (s.type==='color') {
-    html += '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">';
-    opts.forEach(o => {
-      const sel = FD[s.id]===o.value?'selected':'';
-      html += `<div class="opt-card ${sel} text-center py-4" onclick="pick('${s.id}','${o.value}')">
-        <div class="flex justify-center gap-1 mb-2">
-          <span class="color-swatch" style="background:${o.color_dark}"></span>
-          <span class="color-swatch" style="background:${o.color_mid}"></span>
-          <span class="color-swatch" style="background:${o.color_light}"></span>
-        </div><div class="text-xs font-semibold opacity-70">${o.label}</div></div>`;
-    });
-    html += '</div>';
-  }
-  else if (s.type==='text') {
-    html += `<input type="text" class="form-input" placeholder="${s.ph||''}" value="${escHtml(FD[s.id]||'')}" oninput="FD['${s.id}']=this.value" autofocus>`;
-  }
-  else if (s.type==='textarea') {
-    html += `<textarea class="form-input" rows="4" placeholder="${s.ph||''}" oninput="FD['${s.id}']=this.value">${escHtml(FD[s.id]||'')}</textarea>`;
-  }
-
-  document.getElementById('wizardCard').innerHTML = html;
-  animateCard();
-  document.getElementById('btnBack').style.opacity = step===0?'0.3':'1';
-  document.getElementById('btnBack').disabled = step===0;
-  document.getElementById('btnNext').textContent = step===STEPS.length-1?'🎉 สร้าง Prompt':'ถัดไป →';
-  document.getElementById('btnNext').onclick = nextStep;
-}
-
-// ── Result ──
-function renderResult() {
-  resultMode = true;
-  document.getElementById('progressBar').style.width = '100%';
-  let dots = '';
-  STEPS.forEach((s,i) => dots += `<div class="step-dot done" onclick="goTo(${i})" title="${s.label}">${s.icon}</div>`);
-  dots += `<div class="step-dot active">🎉</div>`;
-  document.getElementById('stepDots').innerHTML = dots;
-
-  const prompt = genPrompt();
-  document.getElementById('wizardCard').innerHTML = `
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-      <h2 class="text-lg sm:text-xl font-black grad-text">✨ Prompt พร้อมแล้ว!</h2>
-      <div class="flex flex-wrap gap-2">
-        <button onclick="copyPrompt()" id="btnCopy" class="btn btn-sm btn-green flex-1 sm:flex-none justify-center">📋 Copy</button>
-        <button onclick="openPreview()" class="btn btn-sm btn-ghost flex-1 sm:flex-none justify-center">👁️ Preview</button>
-        <button onclick="savePrompt()" id="btnSave" class="btn btn-sm btn-primary flex-1 sm:flex-none justify-center">💾 Save</button>
-        <button onclick="resetAll()" class="btn btn-sm btn-danger flex-1 sm:flex-none justify-center">🔄 ใหม่</button>
-      </div>
-    </div>
-    <!-- Raw / Preview tabs -->
-    <div class="flex gap-1 mb-3 p-1 rounded-xl" style="background:var(--bg-card);">
-      <button class="tab-btn active text-xs" id="tabRaw" onclick="showRaw()">📄 Raw Markdown</button>
-      <button class="tab-btn text-xs" id="tabPrev" onclick="showPrev()">👁️ Preview</button>
-    </div>
-    <div class="prompt-box p-5 whitespace-pre-wrap break-words" id="rawBox">${escHtml(prompt)}</div>
-    <div class="prompt-box p-5 hidden" id="prevBox"><div class="md-preview">${mdToHtml(prompt)}</div></div>
-  `;
-  animateCard();
-  document.getElementById('btnBack').textContent = '← กลับแก้ไข';
-  document.getElementById('btnBack').style.opacity = '1';
-  document.getElementById('btnBack').disabled = false;
-  document.getElementById('btnNext').textContent = '📋 Copy Prompt';
-  document.getElementById('btnNext').onclick = copyPrompt;
-}
-
-function showRaw() {
-  document.getElementById('rawBox').classList.remove('hidden');
-  document.getElementById('prevBox').classList.add('hidden');
-  document.getElementById('tabRaw').classList.add('active');
-  document.getElementById('tabPrev').classList.remove('active');
-}
-function showPrev() {
-  document.getElementById('rawBox').classList.add('hidden');
-  document.getElementById('prevBox').classList.remove('hidden');
-  document.getElementById('tabRaw').classList.remove('active');
-  document.getElementById('tabPrev').classList.add('active');
-}
-
-// ── Generate Prompt ──
-function genPrompt() {
-  const f = (k,v) => { const a = OPT[k]||[]; const i = a.find(o=>o.value===v); return i ? i.label : v; };
-  const fd = (k,v) => { const a = OPT[k]||[]; const i = a.find(o=>o.value===v); return i ? `${i.label}${i.description?' ('+i.description+')':''}` : v; };
-  const ml = (k,arr) => (arr||[]).map(v=>f(k,v));
-
-  let p = `# 🎯 UI Development Prompt\n\n`;
-  p += `## 📌 ประเภทโปรเจค\n${fd('project_types',FD.project_type)}\n\n`;
-  p += `## 📝 รายละเอียดโปรเจค\n${FD.project_name||'ไม่ได้ระบุ'}\n\n`;
-
-  if (FD.audiences.length) { p += `## 👥 กลุ่มผู้ใช้งาน\n`; ml('audiences',FD.audiences).forEach(v=>{p+=`- ${v}\n`}); p+='\n'; }
-  p += `## 🎨 UI Style\n${fd('ui_styles',FD.ui_style)}\n\n`;
-  p += `## 🎭 โทนสี\n${f('color_themes',FD.color_theme)}\n\n`;
-  p += `## 🔐 ระบบสิทธิ์\n${fd('auth_types',FD.auth_type)}\n\n`;
-
-  if (FD.features.length) { p += `## 🧩 ฟีเจอร์หลัก\n`; ml('features',FD.features).forEach(v=>{p+=`- ${v}\n`}); p+='\n'; }
-  if (FD.workflow && FD.workflow !== 'none') { p += `## 🔄 Workflow\n${fd('workflows',FD.workflow)}\n\n`; }
-  if (FD.notifications.length) { p += `## 🔔 ระบบแจ้งเตือน\n`; ml('notifications',FD.notifications).forEach(v=>{p+=`- ${v}\n`}); p+='\n'; }
-  if (FD.tech_stacks.length) { p += `## 🛠️ Tech Stack\n`; ml('tech_stacks',FD.tech_stacks).forEach(v=>{p+=`- ${v}\n`}); p+='\n'; }
-  if (FD.ui_extras.length) { p += `## ✨ UI Components พิเศษ\n`; ml('ui_extras',FD.ui_extras).forEach(v=>{p+=`- ${v}\n`}); p+='\n'; }
-  if (FD.responsive.length) { p += `## 📱 Responsive\n`; ml('responsive_options',FD.responsive).forEach(v=>{p+=`- ${v}\n`}); p+='\n'; }
-  if (FD.deliverables.length) { p += `## 📦 Deliverables ที่ต้องการ\n`; ml('deliverables',FD.deliverables).forEach(v=>{p+=`- ${v}\n`}); p+='\n'; }
-  if (FD.extras_text?.trim()) { p += `## 💡 รายละเอียดเพิ่มเติม\n${FD.extras_text}\n\n`; }
-
-  p += `---\n\n## 📋 สิ่งที่ต้องการให้สร้าง\n`;
-  p += `กรุณาสร้าง **${fd('project_types',FD.project_type)}** ตามรายละเอียดข้างต้น โดย:\n`;
-  let n = 1;
-  if (FD.deliverables.includes('folder-structure')) p += `${n++}. ออกแบบ Folder / Project Structure\n`;
-  if (FD.deliverables.includes('db-schema')) p += `${n++}. ออกแบบ Database Schema (SQL) พร้อม Import\n`;
-  if (FD.deliverables.includes('er-diagram')) p += `${n++}. สร้าง ER Diagram\n`;
-  p += `${n++}. พัฒนา Source Code ทุกไฟล์ที่จำเป็น\n`;
-  p += `${n++}. ใช้ UI Style: **${fd('ui_styles',FD.ui_style)}**\n`;
-  if (FD.responsive.length) p += `${n++}. รองรับ Responsive: ${ml('responsive_options',FD.responsive).join(', ')}\n`;
-  if (FD.ui_extras.includes('darkmode')) p += `${n++}. รองรับ Dark/Light Mode Toggle\n`;
-  p += `${n++}. ใช้ Google Font **"Prompt"** สำหรับภาษาไทย\n`;
-  p += `${n++}. มี CSRF Protection & PDO Prepared Statements\n`;
-  p += `${n++}. รองรับ Buddhist Era (พ.ศ.) Date Format\n`;
-  if (FD.deliverables.includes('zip-package')) p += `${n++}. แพ็คเป็น ZIP พร้อม Deploy ได้ทันที\n`;
-  if (FD.deliverables.includes('deploy-guide')) p += `${n++}. มีคู่มือ Deploy / README\n`;
-  if (FD.deliverables.includes('user-manual')) p += `${n++}. มี User Manual\n`;
-
-  return p;
-}
-
-// ── Actions ──
-function pick(field,val) { FD[field]=val; render(); }
-function toggle(field,val) {
-  const a = FD[field]||[];
-  const i = a.indexOf(val);
-  if (i>=0) a.splice(i,1); else a.push(val);
-  FD[field]=a; render();
-}
-function nextStep() { if(resultMode){copyPrompt();return;} if(step<STEPS.length-1){step++;render();}else{renderResult();} }
-function prevStep() {
-  if (resultMode) { resultMode=false; step=STEPS.length-1; render(); }
-  else if (step>0) { step--; render(); }
-}
-function goTo(i) { if(resultMode){resultMode=false;} step=i; render(); }
-function resetAll() {
-  step=0; resultMode=false; savedId=null;
-  FD={project_type:'',project_name:'',audiences:[],ui_style:'',color_theme:'',auth_type:'',features:[],workflow:'',notifications:[],tech_stacks:[],ui_extras:[],responsive:[],deliverables:[],extras_text:''};
-  render();
-}
-async function copyPrompt() {
-  try { await navigator.clipboard.writeText(genPrompt()); showToast('📋 คัดลอก Prompt สำเร็จ!','success'); }
-  catch(e) { showToast('ไม่สามารถคัดลอกได้','error'); }
-}
-async function savePrompt() {
-  const btn = document.getElementById('btnSave');
-  if(btn){btn.disabled=true;btn.textContent='⏳...';}
-  try {
-    const r = await fetch('api.php?action=save_prompt', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({
-        csrf_token:CSRF, project_name:FD.project_name, project_type:FD.project_type,
-        ui_style:FD.ui_style, color_theme:FD.color_theme, auth_type:FD.auth_type,
-        workflow:FD.workflow, extras_text:FD.extras_text, audiences:FD.audiences,
-        features:FD.features, workflows:FD.workflow?[FD.workflow]:[], notifications:FD.notifications,
-        tech_stacks:FD.tech_stacks, ui_extras:FD.ui_extras, responsive:FD.responsive,
-        deliverables:FD.deliverables, generated_prompt:genPrompt()
-      })
-    });
-    const j = await r.json();
-    if(j.success) { savedId=j.id; showToast('💾 บันทึกสำเร็จ! (ID:'+j.id+')','success'); }
-    else showToast(j.message||'Error','error');
-  } catch(e) { showToast('เกิดข้อผิดพลาด','error'); }
-  if(btn){btn.disabled=false;btn.textContent='💾 Save';}
-}
-function openPreview() {
-  document.getElementById('previewContent').innerHTML = mdToHtml(genPrompt());
-  document.getElementById('previewModal').classList.remove('hidden');
-}
-function closePreview() { document.getElementById('previewModal').classList.add('hidden'); }
-function downloadMd() {
-  if (savedId) { window.open('api.php?action=download_md&id='+savedId,'_blank'); }
-  else {
-    // Client-side download
-    const blob = new Blob(["\uFEFF"+genPrompt()], {type:'text/markdown;charset=utf-8'});
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'prompt-'+(FD.project_name||'untitled').replace(/[^a-zA-Z0-9ก-๙]/gu,'-')+'.md';
-    a.click();
-  }
-}
-function animateCard() {
-  const c = document.getElementById('wizardCard');
-  c.classList.remove('fade-up'); void c.offsetWidth; c.classList.add('fade-up');
-}
+initTheme();
+$('navUser').textContent=displayName;
+renderStep();
+showView('builder');
 </script>
-
-  <div class="text-center mt-10 text-xs opacity-30 pb-4">
-    Built with ❤️ by <span class="grad-text font-bold">BUGpairoj</span> • UI Prompt Builder v2.1  </div>
-</div><!-- /.max-w-5xl -->
-
-<div id="toastBox"></div>
-
-<script src="assets/app.js"></script>
-
-
-<a id="bottomBar" style="position: fixed; bottom: -40px; left: 0px; z-index: 9999; transform: translateX(-50%); background-color: transparent; border-radius: 5px 5px 0px 0px; opacity: 0.3; padding: 5px; transition: 0.3s; cursor: pointer; max-height: 100px; max-width: 45px;"><img src="chrome-extension://kobncfkmjelbefaoohoblamnbackjggk/icon/icon_32.png" style="width: 32px; height: 32px;"></a></body></html>
+</body>
+</html>
